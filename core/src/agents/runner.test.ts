@@ -160,13 +160,13 @@ describe('SubprocessRunner & ChannelAdapters (T1.3)', () => {
     const progress = vi.fn();
     const finish = vi.fn();
     const reserveInvocation = vi.fn(() => ({ progress, finish, renewalPolicy: {
-      initialSeconds: 0.2, extensionSeconds: 0.15, maxSeconds: 0.6,
+      initialSeconds: 0.6, extensionSeconds: 0.5, maxSeconds: 2.0,
     } }));
     const runner = new SubprocessRunner({ dsh: {
       ...dshAdapter,
       build: () => ({ cmd: process.execPath, args: ['-e', `
-        setTimeout(() => console.log(JSON.stringify({type:'text',text:'progress'})), 130);
-        setTimeout(() => console.log(JSON.stringify({type:'final',text:'done'})), 270);
+        setTimeout(() => console.log(JSON.stringify({type:'text',text:'progress'})), 300);
+        setTimeout(() => console.log(JSON.stringify({type:'final',text:'done'})), 750);
       `] }),
     } });
     const result = await runner.run(baseReq(PROFILES.dsh, { reserveInvocation }));

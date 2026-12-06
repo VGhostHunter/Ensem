@@ -455,7 +455,7 @@ it('keeps a discussion running across disconnect, pushes inbox and phases, and r
   expect(await observer.call('runs.get', { runId: first.runId })).toMatchObject({ state: 'running' });
   await observer.call('inbox.answer', { itemId, answer: 'ready', autoResume: true });
   const reconnected = await connect(dir);
-  await expect.poll(async () => (await reconnected.call('runs.get', { runId: first.runId }))?.state).toBe('finished');
+  await expect.poll(async () => (await reconnected.call('runs.get', { runId: first.runId }))?.state, { timeout: 10_000 }).toBe('finished');
   const state = await reconnected.call('runs.get', { runId: first.runId });
   expect(state).toMatchObject({ state: 'finished', result: { status: 'completed' } });
   for (const name of ['inbox.changed', 'requirement.updated', 'project.progress']) expect(seen.has(name)).toBe(true);

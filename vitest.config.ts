@@ -13,6 +13,7 @@ export default defineConfig({
   test: {
     testTimeout,
     hookTimeout: testTimeout,
+    ...(process.env.CI ? { maxWorkers: 2 } : {}),
     projects: [
       { test: { name: 'shared', root: './shared', include: ['src/**/*.test.ts'], testTimeout } },
       {
