@@ -1,0 +1,46 @@
+{
+  "name": "ensem",
+  "version": "0.1.0-preview.1",
+  "description": "Zero-intrusion macOS multi-agent coding workbench with isolated Git worktrees, local verification gates, and cross-model review",
+  "private": true,
+  "license": "MIT",
+  "author": "VGhostHunter",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VGhostHunter/Ensem.git"
+  },
+  "homepage": "https://github.com/VGhostHunter/Ensem#readme",
+  "bugs": {
+    "url": "https://github.com/VGhostHunter/Ensem/issues"
+  },
+  "keywords": [
+    "ai-agents",
+    "multi-agent",
+    "coding-agent",
+    "git-worktree",
+    "code-review",
+    "claude-code",
+    "codex",
+    "electron",
+    "macos"
+  ],
+  "type": "module",
+  "packageManager": "pnpm@11.28.5",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "lint": "oxlint --deny-warnings core shared app/src app/electron app/scripts scripts vitest.config.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "pnpm -r typecheck && tsc -p scripts",
+    "probe": "node scripts/probe.ts",
+    "ensem": "node core/src/cli/main.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "oxlint": "1.96.0",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.1"
+  }
+}

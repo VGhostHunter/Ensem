@@ -1,0 +1,13 @@
+/* Shared v4 skin for form dialogs lives in design/controls.css (.ensem-form-dialog). */
+.ensem-add-project-dialog form { display: flex; flex-direction: column; gap: 12px; padding: 16px 18px 18px; }
+.ensem-add-project-dialog label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--sec); }
+.ensem-add-project-dir-row { display: flex; gap: 8px; }
+.ensem-add-project-dir-row input { flex: 1; min-width: 0; }
+.ensem-add-project-dir-row .btn { height: 35px; }
+.ensem-add-project-hint { color: var(--muted); font-size: 11.5px; line-height: 1.6; margin-top: -4px; }
+.ensem-add-project-scripts { display: grid; gap: 4px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--sunken); color: var(--sec); font: 11.5px/1.6 var(--mono); }
+.ensem-add-project-scripts p:first-child { font-family: var(--sans); color: var(--muted); }
+.ensem-add-project-actions { display: flex; gap: 8px; justify-content: flex-end; padding-top: 12px; border-top: 1px solid var(--line); margin-top: 2px; }
+.ensem-add-project-consent { display: grid; gap: 10px; padding: 12px; border: 1px solid #ffb45444; background: #ffb4540d; border-radius: 11px; color: var(--amber); font-size: 12.5px; line-height: 1.6; }
+.ensem-add-project-consent .ensem-add-project-actions { border-top: 0; padding-top: 0; }
+.ensem-add-project-message { margin: 0 18px 16px; color: var(--sec); font-size: 12.5px; }

@@ -1,0 +1,71 @@
+/* Project settings — Indigo Noir v4. Page shell matches board/detail: .head row + cards inside a padded scroll column. */
+.ensem-project-settings { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 16px 20px 0; overflow-y: auto; scrollbar-width: thin; }
+.ensem-project-settings > .head { flex: none; }
+.ensem-project-settings form { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.ensem-settings-layout { flex: 1; display: grid; grid-template-columns: 188px minmax(0, 1fr); gap: 14px; align-items: start; padding-bottom: 14px; }
+.ensem-settings-nav { position: sticky; top: 0; display: flex; flex-direction: column; gap: 2px; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(180deg, var(--card-top), var(--card-bottom)); }
+.ensem-settings-nav button { height: 34px; text-align: left; padding: 0 11px; border-radius: 9px; border: 1px solid transparent; background: none; color: var(--sec); font-size: 13px; }
+.ensem-settings-nav button:hover { background: light-dark(#eef0fa, #ffffff07); color: var(--text); }
+.ensem-settings-nav button[aria-pressed='true'] { color: var(--text); font-weight: 500; background: linear-gradient(90deg, #4d62f51c, #4d62f508 60%, transparent); border-color: #4d62f526; box-shadow: inset 2px 0 0 var(--p4); }
+.ensem-settings-content { min-width: 0; min-height: 420px; padding: 16px 18px 18px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(180deg, var(--card-top), var(--card-bottom)); }
+.ensem-settings-content h2 { font-size: 15px; font-weight: 650; letter-spacing: -.01em; margin: 0; }
+.ensem-settings-content h3 { font-size: 13px; font-weight: 600; margin: 0; }
+.ensem-settings-section { display: flex; flex-direction: column; gap: 12px; }
+.ensem-settings-section > .ensem-muted-copy { margin: -4px 0 0; font-size: 12px; color: var(--muted); }
+.ensem-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 30px; }
+.ensem-panel { border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 14px; min-width: 0; }
+.ensem-project-settings .ensem-field { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--sec); }
+.ensem-project-settings .ensem-field input, .ensem-project-settings .ensem-field select { height: 34px; }
+.ensem-project-settings .ensem-project-switcher { margin-left: auto; flex: none; width: auto; flex-direction: row; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.ensem-project-settings .ensem-project-switcher select { width: 200px; height: 32px; }
+.ensem-command-settings, .ensem-host-models { display: flex; flex-direction: column; gap: 10px; }
+.ensem-command-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ensem-checkbox { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--sec); cursor: pointer; }
+.ensem-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+/* Roles */
+.ensem-role-hint { margin: 0; padding: 9px 12px; border-radius: 10px; border: 1px solid #4d62f540; background: #4d62f512; color: var(--p6); font-size: 12px; }
+.ensem-role-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; align-items: start; }
+.ensem-role-card { display: flex; flex-direction: column; gap: 4px; padding: 0; overflow: hidden; }
+.ensem-role-card > header { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.ensem-role-card > header > span { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: #4d62f51c; border: 1px solid #4d62f533; color: var(--p5); font-weight: 650; }
+.ensem-role-card > header b, .ensem-role-card > header strong { font-size: 13px; }
+.ensem-role-card small { display: block; color: var(--muted); font-size: 11.5px; }
+.ensem-role-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 14px 12px; }
+.ensem-role-group + .ensem-role-group { border-top: 1px solid var(--divider); }
+.ensem-role-group .ensem-section-heading { min-height: 22px; }
+.ensem-role-group strong { font-size: 11.5px; font-weight: 600; color: var(--sec); }
+.ensem-role-group .ensem-inline-link { font-size: 12px; color: var(--p5); }
+.ensem-role-row { display: flex; min-width: 0; gap: 4px; align-items: center; }
+.ensem-role-row > span { flex: none; width: 14px; color: var(--muted); font: 11px var(--mono); text-align: center; }
+.ensem-role-row > button { flex: none; width: 24px; height: 28px; border: 0; border-radius: 7px; background: none; color: var(--muted); font-size: 13px; padding: 0; }
+.ensem-role-row > button:hover:not(:disabled) { background: light-dark(#eef0fa, #ffffff0a); color: var(--text); }
+.ensem-role-row > button:disabled { opacity: .3; }
+.ensem-model-picker { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) 72px; gap: 4px; }
+.ensem-model-picker select { width: 100%; min-width: 0; height: 32px; font-size: 12px; }
+.ensem-role-empty { padding: 8px 10px; border-radius: 9px; border: 1px dashed var(--line2); color: var(--muted); font-size: 11.5px; }
+.ensem-role-entry .ensem-amber { color: var(--amber); display: block; margin-top: 4px; font-size: 11.5px; }
+
+/* Allowed models */
+.ensem-model-channel { margin: 0; padding: 4px 14px 6px; }
+.ensem-model-channel > legend { float: left; width: 100%; padding: 10px 0 8px; margin: 0; font-size: 12px; font-weight: 600; color: var(--sec); border-bottom: 1px solid var(--divider); }
+.ensem-permission-row, .ensem-discovered-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 9px 0; min-width: 0; clear: both; }
+.ensem-permission-row { cursor: pointer; }
+.ensem-permission-row + .ensem-permission-row, .ensem-discovered-row + .ensem-discovered-row { border-top: 1px solid var(--divider); }
+.ensem-permission-row span { min-width: 0; overflow-wrap: anywhere; font: 12.5px var(--mono); }
+.ensem-permission-row small { display: block; color: var(--muted); font: 11px var(--sans); margin-top: 2px; }
+.ensem-permission-status { margin-left: auto; color: var(--mint); font-family: var(--sans) !important; font-size: 12px !important; }
+.ensem-discovered-row .ensem-actions { margin-left: auto; }
+.ensem-model-discovery { border-top: 1px solid var(--divider); padding-top: 8px; }
+.ensem-model-discovery summary { cursor: pointer; font-size: 12.5px; color: var(--sec); padding: 4px 0; }
+
+/* Sticky footer */
+.ensem-settings-footer { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 11px 20px; margin: 0 -20px; background: light-dark(#f6f7fcf2, #0d0d10f2); backdrop-filter: blur(8px); border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.ensem-settings-footer > span[role='alert'] { color: var(--amber); }
+
+@media (max-width: 1000px) {
+  .ensem-settings-layout { grid-template-columns: minmax(0, 1fr); }
+  .ensem-settings-nav { position: static; flex-direction: row; }
+  .ensem-settings-nav button { flex: 1; text-align: center; }
+  .ensem-command-grid { grid-template-columns: minmax(0, 1fr); }
+}

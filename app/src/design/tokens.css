@@ -1,0 +1,80 @@
+:root {
+  color-scheme: dark light;
+
+  /* Surfaces */
+  --surface-canvas: light-dark(#f6f6fc, #11111a);
+  --surface-card: light-dark(#ffffff, #17171f);
+  --surface-elevated: light-dark(#fdfdff, #20202b);
+  --surface-sidebar: light-dark(rgba(242, 242, 252, .86), rgba(17, 17, 26, .86));
+  --surface-code: light-dark(#f1f1fa, #12121b);
+
+  /* Translucent interactive overlays (safe over vibrancy) */
+  --fill: light-dark(rgba(26, 25, 58, .045), rgba(197, 192, 255, .055));
+  --fill-2: light-dark(rgba(26, 25, 58, .085), rgba(197, 192, 255, .11));
+
+  /* 3-tier text hierarchy */
+  --text-primary: light-dark(#191727, #f2f0f8);
+  --text-secondary: light-dark(#57536c, #b0aabd);
+  --text-tertiary: light-dark(#6d6684, #90899f);
+
+  /* Single action accent + semantic status indicators */
+  --accent: light-dark(#4943b5, #5049ca);
+  --accent-ink: light-dark(#4137ae, #b5bfff);
+  --accent-border: light-dark(#aaa3df, #53578d);
+  --accent-subtle: light-dark(rgba(73, 67, 181, .10), rgba(121, 132, 255, .15));
+  --status-active: light-dark(#16774e, #65e3aa);
+  --status-warning: light-dark(#955109, #ffcc79);
+  --status-danger: light-dark(#b9382c, #e56458);
+
+  /* Hairline border & radii */
+  --border-hairline: 0.5px solid light-dark(rgba(27, 23, 58, .14), rgba(214, 207, 247, .13));
+  --border-strong: 0.5px solid light-dark(rgba(27, 23, 58, .23), rgba(214, 207, 247, .25));
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Semantic page widths & kanban lane bounds */
+  --page-reading: 800px;
+  --page-form: 896px;
+  --page-wide: 1152px;
+  --kanban-col-min: 240px;
+  --kanban-col-max: 400px;
+
+  /* Window chrome & typography */
+  --sidebar-width: clamp(172px, 18vw, 210px);
+  --titlebar-inset-top: 44px;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', sans-serif;
+  --font-mono: 'SF Mono', ui-monospace, Menlo, monospace;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+:root[data-fullscreen='true'] {
+  --titlebar-inset-top: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.48;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}

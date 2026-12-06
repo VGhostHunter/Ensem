@@ -1,0 +1,76 @@
+.chat-layout { grid-template-columns: minmax(0, 1fr) 338px; }
+.chat-main .head h1 { max-width: 100%; }
+.chat-main .head .meta { flex: 1; }
+.chat-rail-shortcut { display: none; }
+.chat-main .chatwrap { flex: 1; }
+.chat-layout .members { position: relative; flex-wrap: wrap; }
+.members .mchip { min-width: 0; max-width: 100%; }
+.members .mchip > span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.members .mchip em { flex: none; }
+.members .ensem-chat-members { margin: 0 0 0 auto; position: relative; }
+.ensem-chat-members > summary { gap: 6px; color: var(--muted); font-size: 11.5px; }
+.ensem-chat-members > summary:hover { color: var(--p5); }
+.ensem-chat-members .ensem-chat-member-list {
+  position: absolute; z-index: 6; right: 0; top: calc(100% + 9px); width: min(315px, 45vw);
+  padding: 12px; border: 1px solid var(--line2); border-radius: 12px; background: var(--panel);
+  box-shadow: 0 16px 40px #0005; overflow: auto; max-height: 250px;
+}
+.ensem-chat-members li b { display: block; margin-bottom: 2px; overflow-wrap: anywhere; }
+.ensem-chat-member-list li .ensem-chat-capability { padding: 0; border: 0; margin-right: 5px; }
+.chatwrap .msgs { overflow-y: auto; display: block; scrollbar-width: thin; }
+.message-list { display: flex; flex-direction: column; gap: 14px; list-style: none; }
+.mine { max-width: min(100%, 520px); }
+.bub, .msg .tx { white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg .mh { flex-wrap: wrap; }
+.msg .mh b { overflow-wrap: anywhere; font-weight: 600; }
+.evt { min-height: 39px; height: auto; }
+.evt > span { min-width: 0; overflow-wrap: anywhere; }
+.evt time { flex: none; }
+.approval-event { margin-top: 14px; }
+.approval-event .go { flex: none; font-size: 12.5px; }
+.chatwrap .composer { padding: 10px 12px; background: var(--sunken); }
+.chatwrap .composer[data-locked='true'] { background: transparent; }
+.composer textarea {
+  display: block; width: 100%; min-height: 38px; height: 38px; background: none; border: 0;
+  color: var(--text); padding: 0; font: 13.5px/1.6 var(--sans); resize: none; box-shadow: none;
+}
+.composer textarea[hidden] { display: none; }
+.composer textarea:focus { box-shadow: none; }
+.composer-mentions { gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.composer-send { margin-left: auto; }
+
+.approval { padding: 15px 16px 16px; }
+.approval.alert { padding-bottom: 4px; }
+.approval.alert > p { line-height: 1.55; margin-bottom: 10px; }
+.approval:not(.alert) .ah { margin-bottom: 12px; }
+.approval h2 { font-size: 14px; font-weight: 600; }
+.approval .preview {
+  width: 100%; text-align: left; color: var(--text); background: light-dark(#edf0f9, #0b0a0c);
+  border-color: light-dark(#d3daf2, #232a48);
+}
+.approval .preview .pm { grid-template-rows: 14px minmax(0, 1fr); }
+.approval .preview .ps { background: var(--panel); }
+.approval .preview .pk i, .approval .preview .ph2 > i { background: var(--cell); border-color: var(--line2); }
+.approval .preview .ph2 { grid-template-rows: 19px minmax(0, 1fr); gap: 4px; }
+.approval .preview .hmini { height: 100%; overflow: hidden; gap: 1px 2px; padding: 2px 4px; }
+.approval .preview .hmini i { background: var(--p4); border-radius: 1px; height: 4px; }
+.approval .ul { list-style: none; margin-bottom: 11px; gap: 5px; }
+.approval .ul li { gap: 8px; font-size: 12.5px; color: var(--sec); }
+.approval .ul li span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.approval .btnrow { flex-wrap: wrap; }
+.chat-rail .steps { padding-block: 6px 12px; list-style: none; }
+.chat-rail .step { min-height: 51px; line-height: 1.25; }
+.chat-rail > .col, .chat-rail > .col > .card { flex: none; }
+
+@media (max-width: 1309px) {
+  .chat-layout { grid-template-columns: minmax(0, 1fr) minmax(278px, 30%); }
+  .chat-main .head .meta { display: none; }
+  .chatwrap .msgs { padding-inline: 18px; }
+  .chatwrap .composer { margin-inline: 18px; }
+}
+@media (max-width: 1090px) {
+  .chat-layout { display: flex; flex-direction: column; overflow-y: auto; }
+  .chat-layout > .col { overflow: visible; flex: none; }
+  .chat-layout > .chat-main { height: max(370px, calc(100dvh - 112px)); }
+  .chat-rail-shortcut { display: grid; }
+}

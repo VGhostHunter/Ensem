@@ -1,0 +1,7 @@
+packages:
+  - shared
+  - core
+  - app
+allowBuilds:
+  electron: true
+  esbuild: true

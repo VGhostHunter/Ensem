@@ -1,0 +1,19 @@
+node_modules/
+dist/
+dist-electron/
+release/
+*.db
+*.db-*
+.DS_Store
+
+# Local environment & scratch files
+.env
+.env.*
+!.env.example
+*.local
+.tmp/
+data/
+out/
+
+# Working directory created during local tests
+.ensem/

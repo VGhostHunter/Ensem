@@ -1,0 +1,89 @@
+.ensem-inline-link {
+  background: transparent;
+  border: 0;
+  color: var(--accent-ink);
+  cursor: pointer;
+  padding: 0 2px;
+  font-size: 11.5px;
+  text-align: left;
+}
+.ensem-inline-link:hover { text-decoration: underline; }
+
+button:disabled, input:disabled, select:disabled, textarea:disabled { cursor: default; opacity: .55; }
+:where(button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+h1[tabindex='-1']:focus, h2[tabindex='-1']:focus { outline: none; }
+
+.ensem-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ensem-field { display: grid; min-width: 0; gap: 5px; color: var(--text-secondary); font-size: 12px; }
+.ensem-field :is(input, select, textarea), .ensem-worktree-tools select, .ensem-model-picker select {
+  width: 100%;
+  min-width: 0;
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  border: var(--border-strong);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  padding: 7px 9px;
+}
+.ensem-worktree-tools select { width: auto; max-width: 120px; }
+.ensem-field textarea { resize: vertical; }
+.ensem-checkbox { display: inline-flex; align-items: center; gap: 6px; }
+input[type='checkbox'] { accent-color: var(--accent); }
+.ensem-form-stack { display: grid; gap: 12px; }
+
+.ensem-overlay[open] {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  width: min(730px, calc(100vw - 52px));
+  max-height: calc(100dvh - 56px);
+  border: var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  box-shadow: 0 24px 64px rgb(0 0 0 / .33);
+  overflow: hidden;
+}
+.ensem-overlay::backdrop { background: light-dark(rgb(25 22 55 / .22), rgb(5 4 12 / .64)); }
+.ensem-overlay.ensem-drawer {
+  margin: 0 0 0 auto;
+  width: min(510px, 93vw);
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+}
+.ensem-overlay-header { min-width: 0; padding: 14px 16px; display: flex; justify-content: space-between; gap: 10px; border-bottom: var(--border-hairline); }
+.ensem-overlay-header p { color: var(--text-secondary); margin: 4px 0 0; overflow-wrap: anywhere; font-size: 12px; }
+.ensem-overlay-header h2 { overflow-wrap: anywhere; }
+.ensem-close-control { flex: none; padding-inline: 9px; font-size: 17px; }
+.ensem-overlay-body { min-height: 0; overflow: auto; padding: 12px; }
+.ensem-overlay-actions { justify-content: flex-end; padding-top: 10px; border-top: var(--border-hairline); margin-top: 10px; }
+.ensem-overlay .ensem-field select { max-width: 240px; }
+.ensem-bindings { min-width: 0; margin: 0; display: grid; gap: 4px; }
+.ensem-bindings div { display: contents; }
+.ensem-bindings dt { color: var(--text-secondary); }
+.ensem-bindings dd { margin: 0; font: 11px/1.5 var(--font-mono); overflow-wrap: anywhere; }
+.ensem-artifact-text, .ensem-doc-scroll pre { font: 12px/1.65 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ensem-artifact-text { margin: 0; }
+.ensem-segments { display: flex; width: fit-content; gap: 3px; border: var(--border-hairline); border-radius: var(--radius-sm); padding: 3px; }
+.ensem-segments button { border: 0; background: transparent; color: var(--text-secondary); border-radius: 4px; padding: 4px 8px; cursor: pointer; font-size: 11px; }
+.ensem-segments button[aria-pressed='true'] { background: var(--accent-subtle); color: var(--accent-ink); }
+.ensem-overlay .ensem-segments { margin: 9px 0; }
+.ensem-doc-scroll { overflow: auto; max-height: min(49dvh, 530px); border: var(--border-hairline); border-radius: var(--radius-md); padding: 10px; }
+.ensem-doc-scroll pre { margin: 0; }
+.ensem-design-changes { display: grid; gap: 8px; }
+.ensem-design-changes > section { padding: 9px; border: var(--border-hairline); border-radius: var(--radius-md); }
+.ensem-version-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
+.ensem-version-columns > div { padding: 7px; background: var(--fill); border-radius: var(--radius-sm); }
+.ensem-version-columns span { display: block; color: var(--text-secondary); margin-bottom: 5px; }

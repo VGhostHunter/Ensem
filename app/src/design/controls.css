@@ -1,0 +1,109 @@
+/* Indigo Noir v4 — native control layer.
+ * Loaded last so every page, dialog and drawer (including legacy screens) gets the same
+ * inputs, selects, checkboxes, switches, scrollbars and dialog shell as the three signed-off screens. */
+
+/* Single-column page shell (new chat, settings-like pages) */
+.body.page-single { grid-template-columns: minmax(0, 1fr); }
+.page-main { overflow: auto; scrollbar-width: none; padding-bottom: 6px; }
+
+/* Text fields */
+:where(input[type="text"], input[type="number"], input[type="search"], input:not([type]), textarea, select) {
+  min-width: 0; color: var(--text); background: var(--control); border: 1px solid var(--line2); border-radius: 9px;
+  font: inherit; font-size: 12.5px; padding: 8px 10px; outline: none; transition: border-color .12s, box-shadow .12s;
+}
+:where(input[type="text"], input[type="number"], input:not([type]), select) { height: 35px; }
+:where(input, textarea, select):hover:not(:disabled):not(:focus) { border-color: light-dark(#c3c7da, #34343f); }
+:where(input, textarea, select)::placeholder { color: var(--muted); }
+:where(input, textarea, select):focus { border-color: #4d62f580; box-shadow: 0 0 0 3px #4d62f522; }
+:where(textarea) { resize: vertical; line-height: 1.6; }
+input[type="number"]::-webkit-inner-spin-button { opacity: .35; }
+
+/* Select: pure CSS chevron (CSP-safe: no data: URI) instead of the native capsule */
+select {
+  appearance: none; -webkit-appearance: none; padding-right: 28px !important; cursor: pointer; text-overflow: ellipsis;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%) !important;
+  background-repeat: no-repeat !important;
+  background-position: right 13px center, right 9px center !important;
+  background-size: 4px 4px, 4px 4px !important;
+}
+.tool-picker select { background-image: none !important; padding-right: 0 !important; }
+select:disabled { cursor: not-allowed; }
+.ensem-worktree-tools select { height: 30px; font-size: 12px; border-radius: 8px; }
+.req-filter { background-position: right 10px center, right 6px center !important; }
+option { background: var(--card); color: var(--text); }
+
+/* Checkbox */
+input[type="checkbox"]:not(.switch) {
+  appearance: none; -webkit-appearance: none; flex: none; width: 16px; height: 16px; margin: 0; display: inline-grid; place-content: center;
+  border-radius: 5px; border: 1px solid light-dark(#b8bdd3, #3a3a45); background: var(--control); cursor: pointer;
+  transition: background .12s, border-color .12s, box-shadow .12s;
+}
+input[type="checkbox"]:not(.switch)::after {
+  content: ""; width: 9px; height: 9px; transform: scale(0); transition: transform .12s;
+  background: #fff; clip-path: polygon(14% 44%, 0 59%, 40% 100%, 100% 22%, 86% 8%, 39% 70%);
+}
+input[type="checkbox"]:not(.switch):checked { background: linear-gradient(180deg, #6276ff, #3b4fe6); border-color: #4d62f5; box-shadow: 0 0 10px #4d62f566; }
+input[type="checkbox"]:not(.switch):checked::after { transform: scale(1); }
+input[type="checkbox"]:not(.switch):hover:not(:disabled) { border-color: #4d62f5aa; }
+input[type="checkbox"]:disabled { cursor: not-allowed; opacity: .4; }
+input[type="checkbox"]:focus-visible { outline: 2px solid var(--p5); outline-offset: 2px; }
+
+/* Switch (role="switch" checkboxes) */
+input.switch {
+  appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 34px; height: 20px; margin: 0; border-radius: 99px;
+  background: var(--track); border: 1px solid var(--line2); cursor: pointer; transition: background .15s, border-color .15s;
+}
+input.switch::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%;
+  background: light-dark(#fff, #c9c4cc); box-shadow: 0 1px 3px #0006; transition: transform .15s, background .15s;
+}
+input.switch:checked { background: linear-gradient(180deg, #6276ff, #3b4fe6); border-color: #4d62f5; box-shadow: 0 0 12px #4d62f555; }
+input.switch:checked::after { transform: translateX(14px); background: #fff; }
+
+/* Fieldsets */
+fieldset { border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
+
+/* Scrollbars: thin, dark, no native gutter chrome */
+* { scrollbar-width: thin; scrollbar-color: light-dark(#c9cddd, #2a2a33) transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: light-dark(#c9cddd, #2a2a33); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: light-dark(#aeb3c9, #3a3a46); }
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* Buttons: consistent hover/press feedback */
+.btn, .iconbtn, .ensem-btn, .pillbtn { transition: background .12s, border-color .12s, color .12s, transform .06s, box-shadow .12s; }
+.btn:active:not(:disabled), .iconbtn:active:not(:disabled), .ensem-btn:active:not(:disabled) { transform: translateY(1px); }
+.btn.primary:hover:not(:disabled) { background: linear-gradient(180deg, #7083ff, #4558ee); }
+.btn.primary:disabled { box-shadow: none; filter: saturate(.6); }
+.ensem-btn:hover:not(:disabled) { background: light-dark(#e9ebfb, #1f1f25); }
+.ensem-btn-primary:hover:not(:disabled) { background: linear-gradient(180deg, #7083ff, #4558ee); }
+.pillbtn:hover:not(:disabled) { color: var(--text); border-color: light-dark(#c3c7da, #34343f); }
+.badge.warn { color: var(--amber); border-color: #ffb45444; background: #ffb4540d; }
+
+/* Dialog shell: `* { margin: 0 }` strips the UA centering, restore it for every modal */
+dialog { margin: auto; }
+dialog.ensem-overlay.ensem-drawer { margin: 0 0 0 auto; }
+.ensem-overlay-header { align-items: center; }
+.ensem-overlay-header h2 { font-size: 15px; font-weight: 650; letter-spacing: -.01em; }
+.ensem-close-control { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border-radius: 9px; font-size: 17px; color: var(--sec); }
+.ensem-overlay-body { flex: 1; min-height: 0; }
+.ensem-add-project-dialog, .ensem-convert-dialog {
+  width: min(560px, calc(100vw - 48px)); max-height: min(86vh, 820px); padding: 0; overflow: auto;
+  color: var(--text); border: 1px solid var(--line2); border-radius: 14px;
+  background: linear-gradient(180deg, var(--card-top), var(--card-bottom));
+  box-shadow: light-dark(0 24px 64px #1418352e, 0 30px 90px #000c), 0 0 0 1px #ffffff05 inset;
+}
+.ensem-add-project-dialog::backdrop, .ensem-convert-dialog::backdrop { background: light-dark(#1418354d, #050507b8); backdrop-filter: blur(3px); }
+.ensem-add-project-dialog input, .ensem-convert-dialog input { width: 100%; }
+
+/* Breadcrumb back link */
+.crumb-link { background: none; border: 0; padding: 2px 5px; margin: -2px -5px; border-radius: 6px; color: var(--muted); font: inherit; transition: color .12s, background .12s; }
+.crumb-link:hover { color: var(--text); background: light-dark(#e6e8f6, #ffffff0a); }
+
+/* Drawer content helpers */
+.drawer-list { padding: 0; }
+.drawer-list .q-row:last-child { border-bottom: 0; }
+.ensem-overlay-body > .ensem-form-stack > p:not([class]) { font-size: 12.5px; color: var(--muted); }

@@ -1,0 +1,265 @@
+.ensem-sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--titlebar-inset-top);
+  background: var(--surface-sidebar);
+  border-right: var(--border-hairline);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  user-select: none;
+}
+
+.ensem-sidebar-drag-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 14px 12px;
+  -webkit-app-region: drag;
+}
+
+.ensem-brand {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.ensem-inbox-badge {
+  -webkit-app-region: no-drag;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent-subtle);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ensem-sidebar-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ensem-sidebar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ensem-sidebar-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px 4px;
+}
+
+.ensem-sidebar-group-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-tertiary);
+}
+
+.ensem-new-chat-btn {
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: var(--border-hairline);
+  background: var(--fill);
+  color: var(--text-primary);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ensem-new-chat-btn:hover {
+  background: var(--fill-2);
+}
+
+.ensem-sidebar-empty {
+  padding: 8px 6px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.ensem-sidebar-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ensem-sidebar-row,
+.ensem-project-row {
+  width: 100%;
+  border-radius: var(--radius-md);
+  transition: background 120ms ease;
+}
+
+.ensem-sidebar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ensem-sidebar-row:hover,
+.ensem-project-row:hover {
+  background: var(--fill);
+}
+
+.ensem-sidebar-row.is-selected,
+.ensem-project-row.is-selected {
+  background: var(--fill-2);
+}
+
+.ensem-project-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px 2px 2px;
+}
+
+.ensem-project-select-btn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ensem-row-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ensem-chat-tag {
+  flex-shrink: 0;
+  font-size: 10.5px;
+  color: var(--text-tertiary);
+}
+
+.ensem-run-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ensem-run-dot.is-active {
+  background: var(--status-active);
+}
+
+.ensem-run-dot.is-paused {
+  background: var(--text-tertiary);
+  opacity: 0.45;
+}
+
+.ensem-active-badge {
+  margin-left: auto;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(34, 125, 83, 0.14);
+  color: var(--status-active);
+  font-size: 10.5px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.ensem-run-toggle-btn {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  border: var(--border-hairline);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.ensem-run-toggle-btn:hover {
+  background: var(--fill-2);
+  color: var(--text-primary);
+}
+
+.ensem-sidebar-footer {
+  padding: 8px 10px 10px;
+  border-top: var(--border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ensem-theme-seg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: var(--radius-sm);
+  background: var(--fill);
+}
+
+.ensem-theme-btn {
+  padding: 2px 7px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.ensem-theme-btn.is-selected {
+  background: var(--surface-card);
+  color: var(--text-primary);
+  box-shadow: 0 0.5px 2px rgba(0, 0, 0, 0.08);
+}
+
+.ensem-version-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-tertiary);
+}
+
+.ensem-brand { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 690; white-space: nowrap; }
+.ensem-brand::before {
+  content: 'V';
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #8582ff, #4a469c);
+  color: white;
+  box-shadow: 0 3px 12px var(--accent-subtle);
+}
+.ensem-sidebar-drag-strip { flex-wrap: wrap; gap: 7px; }
+.ensem-inbox-badge { color: var(--accent-ink); }
+.ensem-sidebar-row.is-selected, .ensem-project-row.is-selected { background: var(--accent-subtle); box-shadow: inset 2px 0 var(--accent-ink); }
+.ensem-archived-chats { color: var(--text-secondary); font-size: 11px; }
+.ensem-archived-chats summary { cursor: pointer; padding: 5px; }
+.ensem-theme-btn { white-space: nowrap; }
+@media (max-width: 980px) {
+  .ensem-theme-btn { padding-inline: 5px; }
+  .ensem-sidebar-footer { gap: 4px; }
+}
