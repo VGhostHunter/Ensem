@@ -11,6 +11,8 @@ release/
 .env.*
 !.env.example
 *.local
+*.local.md
+.local/
 .tmp/
 data/
 out/
