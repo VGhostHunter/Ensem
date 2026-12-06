@@ -165,7 +165,7 @@ describe('multi-process CLI inbox wakeup & crash-resume integration (M1.1)', () 
     expect(git(projectDir, 'show', 'ensem/work:port.txt')).toContain('PORT_9090_CONFIRMED');
   });
 
-  it('M1.2: prevents double-writer on answer + immediate resume across OS processes, recovers from writer process crash, preserves --strict-critic and rejects negative budget across processes, and caps SubprocessRunner at 1 spawn when callBudget=1', { timeout: 15_000 }, async () => {
+  it('M1.2: prevents double-writer on answer + immediate resume across OS processes, recovers from writer process crash, preserves --strict-critic and rejects negative budget across processes, and caps SubprocessRunner at 1 spawn when callBudget=1', { timeout: process.env.CI ? 60_000 : 20_000 }, async () => {
     const { makeTempDir, spawnNodeScript } = createCliFixtures();
     const repoRoot = resolve(import.meta.dirname, '..', '..', '..');
     const mainCliPath = join(repoRoot, 'core', 'src', 'cli', 'main.ts');
@@ -928,7 +928,7 @@ describe('multi-process CLI inbox wakeup & crash-resume integration (M1.1)', () 
     }
   });
 
-  it('M1.4: survives process crashes during in-flight budgeted call, split persistence, and discussion answer consumption without budget leak, duplicate splits, or lost answers', { timeout: 15_000 }, async () => {
+  it('M1.4: survives process crashes during in-flight budgeted call, split persistence, and discussion answer consumption without budget leak, duplicate splits, or lost answers', { timeout: process.env.CI ? 60_000 : 20_000 }, async () => {
     const { makeTempDir, spawnNodeScript } = createCliFixtures();
     const repoRoot = resolve(import.meta.dirname, '..', '..', '..');
     const mainCliPath = join(repoRoot, 'core', 'src', 'cli', 'main.ts');

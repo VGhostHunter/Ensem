@@ -19,9 +19,9 @@ describe('model status and call outcome copy for rate_limited vs usage_limit', (
     expect(CALL_LABELS.rate_limited).toBe('请求过快');
     expect(CALL_LABELS.usage_limit).toBe('额度用尽');
 
-    const now = new Date('2026-12-06T10:00:00+08:00').getTime();
-    const sameDayReset = new Date('2026-12-06T15:30:00+08:00').getTime();
-    const nextDayReset = new Date('2026-12-07T09:15:00+08:00').getTime();
+    const now = new Date(2026, 11, 6, 10, 0, 0).getTime();
+    const sameDayReset = new Date(2026, 11, 6, 15, 30, 0).getTime();
+    const nextDayReset = new Date(2026, 11, 7, 9, 15, 0).getTime();
 
     const rateEntry: ModelEntry = {
       profile,

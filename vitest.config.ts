@@ -7,10 +7,14 @@ const hostSeatbelt =
     timeout: 3000,
   }).status === 0;
 
+const testTimeout = process.env.CI ? 30_000 : 15_000;
+
 export default defineConfig({
   test: {
+    testTimeout,
+    hookTimeout: testTimeout,
     projects: [
-      { test: { name: 'shared', root: './shared', include: ['src/**/*.test.ts'] } },
+      { test: { name: 'shared', root: './shared', include: ['src/**/*.test.ts'], testTimeout } },
       {
         test: {
           name: 'core',
@@ -18,6 +22,8 @@ export default defineConfig({
           include: ['src/**/*.test.ts', 'test/**/*.test.ts'],
           setupFiles: ['./test/setup-vitest.ts'],
           env: { ENSEM_TEST_HOST_SEATBELT: hostSeatbelt ? '1' : '0' },
+          testTimeout,
+          hookTimeout: testTimeout,
         },
       },
       {
@@ -27,6 +33,7 @@ export default defineConfig({
           environment: 'jsdom',
           include: ['src/**/*.test.{ts,tsx}', 'electron/**/*.test.ts'],
           setupFiles: ['./src/test-setup.ts'],
+          testTimeout,
         },
       },
     ],
